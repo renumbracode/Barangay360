@@ -1,0 +1,12 @@
+# Installer stays reachable, but never expose raw SQL dumps.
+Options -Indexes
+
+<FilesMatch "\.(sql|md|log|ini|bak|old)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>

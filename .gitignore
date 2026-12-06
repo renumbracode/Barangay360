@@ -1,0 +1,33 @@
+# ---------------------------------------------------------------
+# Barangay360 - version control ignore rules
+# ---------------------------------------------------------------
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
+.vscode/
+.idea/
+
+# Local environment / secrets
+.env
+.env.*
+!.env.example
+config/database.local.php
+
+# Runtime logs, caches and temp files
+*.log
+storage/*
+!storage/.htaccess
+
+# User-uploaded documents (generated at install / runtime)
+uploads/documents/*
+uploads/requests/*
+!uploads/documents/.gitkeep
+!uploads/requests/.gitkeep
+
+# Database dumps
+*.sql.bak
+*.dump
